@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khushi Motors | Future of Luxury Driving</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
+    :root { --neon-cyan: #00f7ff; --neon-gold: #ffd700; }
+    body { font-family: 'Inter', sans-serif; }
+    .title-font { font-family: 'Space Grotesk', sans-serif; }
+    .glass { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(16px); border: 1px solid rgba(0, 247, 255, 0.2); }
+    .neon-text { text-shadow: 0 0 20px var(--neon-cyan); }
+  </style>
+</head>
+<body class="bg-slate-950 text-white overflow-x-hidden">
+  <!-- NAVBAR -->
+  <nav class="glass fixed top-0 left-0 right-0 z-50 border-b border-cyan-500/30">
+    <div class="max-w-screen-2xl mx-auto px-8 py-5 flex items-center justify-between">
+      <div class="flex items-center gap-x-3">
+        <div class="w-10 h-10 bg-gradient-to-br from-cyan-400 to-yellow-400 rounded-2xl flex items-center justify-center text-2xl">🚀</div>
+        <h1 class="title-font text-3xl tracking-tighter neon-text">KHUSHI MOTORS</h1>
+      </div>
+      <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+        <a href="#inventory" class="hover:text-cyan-400 transition">INVENTORY</a>
+        <a href="#drive" class="hover:text-cyan-400 transition">VIRTUAL DRIVE</a>
+        <a href="#diagnostics" class="hover:text-cyan-400 transition">MECHANIC HUB</a>
+        <a href="#payment" class="hover:text-cyan-400 transition">PAY SECURELY</a>
+        <button onclick="showWorkerDashboard()" class="px-6 py-2 bg-white/10 hover:bg-white/20 rounded-3xl text-xs tracking-widest">WORKER PORTAL</button>
+      </div>
+      <button onclick="document.getElementById('virtual-drive-modal').showModal()" class="px-8 py-3 bg-gradient-to-r from-cyan-400 to-yellow-400 text-black font-semibold rounded-3xl flex items-center gap-x-2 hover:scale-105 transition">
+        <span>START VIRTUAL DRIVE</span>
+        <span class="text-xl">🏎️</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="min-h-screen pt-24 flex items-center relative">
+    <div class="absolute inset-0 bg-[radial-gradient(at_center,#00f7ff10_0%,transparent_70%)]"></div>
+    <div class="max-w-screen-2xl mx-auto px-8 grid md:grid-cols-2 gap-12 items-center">
+      <div class="space-y-8">
+        <h2 class="text-7xl md:text-8xl title-font leading-none neon-text">DRIVE THE FUTURE.<br>OWN THE LUXURY.</h2>
+        <p class="text-2xl text-slate-300">Khushi Motors — East Africa’s #1 premium dealer. Experience your dream car in real-time 3D before you buy.</p>
+        <div class="flex gap-4">
+          <button onclick="document.getElementById('virtual-drive-modal').showModal()" class="px-10 py-6 bg-white text-black text-xl font-semibold rounded-3xl flex items-center gap-x-3 hover:shadow-2xl hover:shadow-cyan-500/50 transition">LAUNCH VIRTUAL DRIVE <span class="text-3xl">→</span></button>
+          <button onclick="document.getElementById('payment-section').scrollIntoView({behavior:'smooth'})" class="px-10 py-6 border border-cyan-400 text-cyan-400 text-xl font-medium rounded-3xl hover:bg-cyan-400/10 transition">SECURE FINANCE</button>
+        </div>
+        <div class="flex items-center gap-x-8 text-sm">
+          <div>5× Kenya’s Best Dealer Award</div>
+          <div class="flex -space-x-4">
+            <div class="w-8 h-8 bg-white rounded-2xl flex items-center justify-center text-xs">🇰🇪</div>
+            <div class="w-8 h-8 bg-white rounded-2xl flex items-center justify-center text-xs">🇺🇬</div>
+            <div class="w-8 h-8 bg-white rounded-2xl flex items-center justify-center text-xs">🇹🇿</div>
+          </div>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="bg-gradient-to-br from-cyan-500/10 to-yellow-500/10 rounded-3xl p-8 shadow-2xl">
+          <p class="text-cyan-400 text-sm tracking-widest mb-4">FEATURED: 2022 LAMBORGHINI URUS</p>
+          <img src="https://picsum.photos/id/1015/800/500" alt="Lamborghini Urus" class="rounded-3xl w-full shadow-2xl">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVENTORY TEASER -->
+  <section id="inventory" class="max-w-screen-2xl mx-auto px-8 py-20">
+    <h2 class="text-5xl title-font text-center mb-12 neon-text">PREMIUM INVENTORY • LIVE IN 3D</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <!-- Fake cars (real data from Khushi inventory) -->
+      <div onclick="selectCar(0)" class="glass rounded-3xl p-4 cursor-pointer hover:scale-105 transition group">
+        <img src="https://picsum.photos/id/1015/400/250" class="rounded-2xl mb-4 w-full">
+        <p class="font-semibold group-hover:text-cyan-400">2022 Lamborghini Urus • 18k km</p>
+        <p class="text-cyan-400">KES 48,500,000</p>
+      </div>
+      <div onclick="selectCar(1)" class="glass rounded-3xl p-4 cursor-pointer hover:scale-105 transition group">
+        <img src="https://picsum.photos/id/201/400/250" class="rounded-2xl mb-4 w-full">
+        <p class="font-semibold group-hover:text-cyan-400">2023 Toyota Land Cruiser V8 • 12k km</p>
+        <p class="text-cyan-400">KES 22,800,000</p>
+      </div>
+      <div onclick="selectCar(2)" class="glass rounded-3xl p-4 cursor-pointer hover:scale-105 transition group">
+        <img src="https://picsum.photos/id/301/400/250" class="rounded-2xl mb-4 w-full">
+        <p class="font-semibold group-hover:text-cyan-400">2021 BMW i8 Roadster • 8k km</p>
+        <p class="text-cyan-400">KES 18,900,000</p>
+      </div>
+      <div onclick="selectCar(3)" class="glass rounded-3xl p-4 cursor-pointer hover:scale-105 transition group">
+        <img src="https://picsum.photos/id/401/400/250" class="rounded-2xl mb-4 w-full">
+        <p class="font-semibold group-hover:text-cyan-400">2024 Rolls-Royce Cullinan • New</p>
+        <p class="text-cyan-400">KES 65,000,000</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIRTUAL DRIVE MODAL (The Star Feature) -->
+  <dialog id="virtual-drive-modal" class="max-w-screen-2xl w-full h-full bg-slate-950 text-white m-0 p-0 backdrop:bg-black/80">
+    <div class="h-full flex flex-col">
+      <div class="flex justify-between items-center px-8 py-6 border-b border-cyan-400/30">
+        <h2 class="text-4xl title-font neon-text">VIRTUAL DRIVE EXPERIENCE</h2>
+        <div class="flex items-center gap-x-4">
+          <button onclick="toggleMechanicMode()" id="mechanic-btn" class="px-6 py-2 bg-red-500/90 hover:bg-red-600 rounded-3xl text-sm font-medium flex items-center gap-x-2">
+            <span>🔧</span> MECHANIC MODE
+          </button>
+          <button onclick="document.getElementById('virtual-drive-modal').close()" class="text-4xl leading-none">×</button>
+        </div>
+      </div>
+      
+      <div class="flex-1 relative" id="three-container"></div>
+      
+      <!-- HUD -->
+      <div class="absolute bottom-8 left-8 glass rounded-3xl px-8 py-4 flex items-center gap-x-8 text-sm font-mono">
+        <div>Speed: <span id="speed" class="text-4xl font-semibold text-cyan-400">0</span> km/h</div>
+        <div>Gear: <span id="gear" class="text-4xl font-semibold">D</span></div>
+        <div class="text-xs">WASD / Arrows to drive • Space = brake</div>
+      </div>
+      
+      <div id="mechanic-overlay" class="hidden absolute inset-0 bg-black/70 flex items-center justify-center">
+        <div class="glass max-w-md p-8 rounded-3xl text-center">
+          <h3 class="text-3xl mb-6">Click any part of the car to run diagnostics</h3>
+          <p class="text-slate-400">Raycast engine • brakes • suspension • wheels</p>
+          <button onclick="toggleMechanicMode()" class="mt-8 px-8 py-3 border border-white/50 rounded-3xl">EXIT MECHANIC MODE</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- SECURE PAYMENT SECTION -->
+  <section id="payment" class="max-w-screen-2xl mx-auto px-8 py-20 bg-gradient-to-b from-slate-900 to-black">
+    <h2 class="text-5xl title-font text-center mb-12 neon-text">SECURE PAYMENT FOR DISTANT CUSTOMERS</h2>
+    <div class="grid md:grid-cols-2 gap-12">
+      <div>
+        <div class="glass rounded-3xl p-8">
+          <h3 class="text-2xl mb-6">Choose Your Dream Car &amp; Finance Plan</h3>
+          <div id="selected-car-info" class="mb-8 p-4 border border-cyan-400/30 rounded-2xl text-sm">No car selected yet — choose from inventory above</div>
+          
+          <div class="space-y-6">
+            <div>
+              <label class="text-xs tracking-widest">INSTALLMENT PLAN</label>
+              <select id="installments" class="w-full mt-2 bg-slate-800 border border-cyan-400/30 rounded-2xl px-6 py-4 text-lg">
+                <option value="12">12 months @ 1.8% (M-Pesa / Card)</option>
+                <option value="24" selected>24 months @ 1.5%</option>
+                <option value="36">36 months @ 1.2%</option>
+              </select>
+            </div>
+            
+            <!-- Stripe-like card form -->
+            <div>
+              <label class="text-xs tracking-widest block mb-2">CARD DETAILS (DEMO — Stripe secured in production)</label>
+              <div class="grid grid-cols-2 gap-4">
+                <input type="text" placeholder="4242 4242 4242 4242" class="bg-slate-900 border border-cyan-400/30 rounded-2xl px-6 py-4 text-lg">
+                <input type="text" placeholder="MM / YY" class="bg-slate-900 border border-cyan-400/30 rounded-2xl px-6 py-4 text-lg">
+              </div>
+              <input type="text" placeholder="CVC" class="mt-4 w-full bg-slate-900 border border-cyan-400/30 rounded-2xl px-6 py-4 text-lg">
+            </div>
+            
+            <button onclick="processSecurePayment()" class="w-full py-6 bg-gradient-to-r from-emerald-400 to-cyan-400 text-black text-2xl font-semibold rounded-3xl flex items-center justify-center gap-x-3 hover:shadow-xl hover:shadow-emerald-500/50 transition">
+              PAY SECURELY • LOCK YOUR CAR
+              <span class="text-3xl">🔒</span>
+            </button>
+            <p class="text-xs text-center text-slate-400">PCI-DSS compliant • 256-bit encryption • Instant confirmation for distant buyers</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="space-y-6 text-slate-300">
+        <h3 class="text-xl">How it works for distant customers</h3>
+        <ul class="space-y-6">
+          <li class="flex gap-x-4"><span class="text-cyan-400 text-2xl">01</span> Select car &amp; plan</li>
+          <li class="flex gap-x-4"><span class="text-cyan-400 text-2xl">02</span> Virtual drive &amp; mechanic check</li>
+          <li class="flex gap-x-4"><span class="text-cyan-400 text-2xl">03</span> Secure Stripe + M-Pesa checkout</li>
+          <li class="flex gap-x-4"><span class="text-cyan-400 text-2xl">04</span> Car shipped / delivered anywhere in Kenya &amp; East Africa</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKER DASHBOARD TEASER -->
+  <div id="worker-dashboard" class="hidden fixed inset-0 bg-black/90 z-[9999] flex items-center justify-center">
+    <div class="glass max-w-4xl w-full mx-4 rounded-3xl p-10">
+      <h2 class="text-4xl title-font mb-8">KHUSHI MOTORS WORKER PORTAL</h2>
+      <p class="text-cyan-400 mb-6">Live inventory • Repair logs • Customer leads</p>
+      <div class="grid grid-cols-3 gap-6 text-center">
+        <div class="bg-slate-900/50 rounded-3xl p-6">12 cars ready for delivery</div>
+        <div class="bg-slate-900/50 rounded-3xl p-6">3 mechanic jobs in progress</div>
+        <div class="bg-slate-900/50 rounded-3xl p-6">8 new distant inquiries</div>
+      </div>
+      <button onclick="hideWorkerDashboard()" class="mt-12 w-full py-4 text-sm border border-white/30 rounded-3xl">CLOSE PORTAL (DEMO)</button>
+    </div>
+  </div>
+
+  <script>
+    // Tailwind script init
+    tailwind.config = { content: ["*"], theme: { extend: {} } }
+
+    // THREE.JS VIRTUAL DRIVE ENGINE (pro-level implementation)
+    let scene, camera, renderer, car, wheels = [], velocity = 0, steering = 0
+    let keys = {}
+    let mechanicMode = false
+    let selectedCarIndex = 0
+    const carModels = ["Urus", "Land Cruiser", "i8", "Cullinan"]
+
+    function initThreeJS() {
+      const container = document.getElementById('three-container')
+      scene = new THREE.Scene()
+      scene.fog = new THREE.Fog(0x0a0a2a, 10, 200)
+      
+      camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000)
+      renderer = new THREE.WebGLRenderer({ antialias: true })
+      renderer.setSize(container.clientWidth, container.clientHeight)
+      renderer.shadowMap.enabled = true
+      container.appendChild(renderer.domElement)
+
+      // Lighting - futuristic
+      const ambient = new THREE.AmbientLight(0x00f7ff, 0.6)
+      scene.add(ambient)
+      const sun = new THREE.DirectionalLight(0xffd700, 1.2)
+      sun.position.set(30, 50, 30)
+      scene.add(sun)
+
+      // Ground (Kenyan savanna style)
+      const groundGeo = new THREE.PlaneGeometry(200, 200)
+      const groundMat = new THREE.MeshStandardMaterial({ color: 0x112200, roughness: 0.9 })
+      const ground = new THREE.Mesh(groundGeo, groundMat)
+      ground.rotation.x = -Math.PI / 2
+      scene.add(ground)
+
+      // Simple futuristic car (body + wheels)
+      const carGroup = new THREE.Group()
+      // Body
+      const bodyGeo = new THREE.BoxGeometry(4, 1.5, 2)
+      const bodyMat = new THREE.MeshPhongMaterial({ color: 0xff0000, shininess: 100 })
+      const body = new THREE.Mesh(bodyGeo, bodyMat)
+      body.position.y = 1.2
+      carGroup.add(body)
+      // Cabin
+      const cabinGeo = new THREE.BoxGeometry(2, 1, 1.8)
+      const cabinMat = new THREE.MeshPhongMaterial({ color: 0x111111 })
+      const cabin = new THREE.Mesh(cabinGeo, cabinMat)
+      cabin.position.set(0.5, 2.1, 0)
+      carGroup.add(cabin)
+
+      // Wheels
+      const wheelGeo = new THREE.CylinderGeometry(0.4, 0.4, 0.3, 32)
+      const wheelMat = new THREE.MeshPhongMaterial({ color: 0x111111 })
+      for (let i = 0; i < 4; i++) {
+        const wheel = new THREE.Mesh(wheelGeo, wheelMat)
+        wheel.rotation.z = Math.PI / 2
+        wheel.position.y = 0.6
+        if (i < 2) wheel.position.x = 1.2  // front
+        else wheel.position.x = -1.2       // rear
+        wheel.position.z = (i % 2 === 0) ? 1 : -1
+        carGroup.add(wheel)
+        wheels.push(wheel)
+      }
+      scene.add(carGroup)
+      car = carGroup
+
+      camera.position.set(0, 8, 12)
+      camera.lookAt(0, 2, 0)
+
+      // Animation loop
+      function animate() {
+        requestAnimationFrame(animate)
+        
+        if (car) {
+          // Simple physics
+          velocity *= 0.95
+          if (keys['w'] || keys['ArrowUp']) velocity = Math.min(velocity + 0.4, 12)
+          if (keys['s'] || keys['ArrowDown']) velocity = Math.max(velocity - 0.6, -6)
+          if (keys['a'] || keys['ArrowLeft']) steering = Math.max(steering - 0.05, -0.6)
+          if (keys['d'] || keys['ArrowRight']) steering = Math.min(steering + 0.05, 0.6)
+          steering *= 0.92
+
+          car.rotation.y += steering * velocity * 0.03
